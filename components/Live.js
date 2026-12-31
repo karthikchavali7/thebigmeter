@@ -32,7 +32,6 @@ export default function Live() {
   const nation = useFeed('/api/live', 60000);
   const regions = useFeed('/api/states', 120000);
   const lack = useFeed('/api/shortage', 1800000);
-  const [copied, setCopied] = useState(false);
   const mw = nation.data?.mw;
   const load = useGlide(mw?.demand ?? null);
   const day = nation.data?.day;
@@ -42,19 +41,6 @@ export default function Live() {
   const clean = made ? Math.round(((mw.solarWind || 0) / made) * 100) : null;
   const short = Object.entries(lack.data?.states || {}).filter(([, s]) => s.mu > 0).sort((a, b) => b[1].pct - a[1].pct);
   const heard = Object.keys(lack.data?.states || {}).length;
-
-  async function share() {
-    const url = window.location.href;
-    const text = mw ? `India is using ${fmt(Math.round(mw.demand / 1000))} GW of electricity right now. Watch the meter run:` : 'Watch India’s electricity meter run live:';
-    try {
-      if (navigator.share) await navigator.share({ text, url });
-      else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    } catch { /* the share sheet was closed */ }
-  }
 
   return (
     <>
@@ -70,7 +56,6 @@ export default function Live() {
           {mw ? <li>Enough for {fmt(Math.round((mw.demand * 1e6) / 75 / 1e7))} crore ceiling fans</li> : null}
           {day?.price ? <li>₹{day.price.toFixed(2)} a unit on the power exchange</li> : null}
         </ul>
-        <button type="button" className="btn" onClick={share}>{copied ? 'Link copied' : 'Share it live'}</button>
         <Reading feed={nation} />
       </Board>
 

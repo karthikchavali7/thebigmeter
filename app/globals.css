@@ -1,13 +1,13 @@
-/* A load dispatch room: painted steel panels, ivory dials, brass screws. */
+/* A load dispatch room with the lights off: black glass, white type, hot-metal colours for load. */
 :root {
-  --paper: #1f2c27;
-  --panel: #2b3b35;
-  --dial: #f3ecdb;
-  --ink: #f0e9d8;
-  --ink2: #b3c1b7;
-  --sindoor: #f58a6c;
-  --haldi: #e8b04a;
-  --rule: rgba(240, 233, 216, 0.17);
+  --paper: #000;
+  --panel: #121214;
+  --dial: #232326;
+  --ink: #f5f5f4;
+  --ink2: #a5a5aa;
+  --sindoor: #ff8a5c;
+  --haldi: #ffb648;
+  --rule: rgba(255, 255, 255, 0.13);
 }
 
 * { box-sizing: border-box; }
@@ -18,27 +18,18 @@ body {
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 17px; line-height: 1.55; min-height: 100vh;
 }
-.maplabel { text-align: center; white-space: nowrap; line-height: 1.15; color: #17211d; background: #f3ecdb; border-radius: 3px; padding: 3px 8px 4px; font-size: 12px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
+.maplabel { text-align: center; white-space: nowrap; line-height: 1.15; color: #fff; background: #0b0b0ce6; border: 1px solid #4a4a4f; border-radius: 3px; padding: 3px 8px 4px; font-size: 12px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
 .maplabel b { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
 @media (max-width: 700px) { .maplabel { font-size: 10px; padding: 2px 5px; } .maplabel b { font-size: 13px; } .maplabel span { display: none; } }
 a { color: var(--sindoor); text-underline-offset: 3px; }
 button, input, select { font: inherit; color: inherit; }
-::selection { background: var(--haldi); color: #1b1f1c; }
+::selection { background: var(--haldi); color: #000; }
 
 .wrap { width: min(1180px, 100% - 36px); margin: 0 auto; }
 .display { font-family: var(--font-display), sans-serif; font-weight: 600; }
 .mono { font-family: var(--font-mono), ui-monospace, monospace; }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; cursor: pointer; text-decoration: none;
-  font-weight: 600; font-size: 1rem; color: #fff; background: #c23a1f; border: 0; border-radius: 4px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 0 #76200f; transition: transform 0.08s ease, box-shadow 0.08s ease;
-}
-.btn:hover { background: #cf4328; }
-.btn:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 #76200f; }
-.btn:focus-visible { outline: 3px solid var(--haldi); outline-offset: 3px; }
-
-.masthead { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 58px; padding: 0 22px; background: #17211d; border-bottom: 3px solid #0f1714; }
+.masthead { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 58px; padding: 0 22px; background: #000; border-bottom: 1px solid #2a2a2d; }
 .masthead a { font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; color: var(--ink); text-decoration: none; }
 .masthead span { color: var(--ink2); }
 @media (max-width: 480px) { .masthead span { font-size: 0.85rem; } .masthead a { white-space: nowrap; font-size: 1.45rem; } }
@@ -49,3 +40,4 @@ button, input, select { font: inherit; color: inherit; }
   border-top: 1px solid var(--rule); margin-top: 64px;
 }
 .footer a { color: var(--ink2); }
+option { background: #232326; color: #f5f5f4; }

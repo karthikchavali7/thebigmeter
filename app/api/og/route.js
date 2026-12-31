@@ -15,20 +15,20 @@ export async function GET() {
   const digits = nation ? fmt(nation.mw.demand) : null;
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#2b3b35', padding: 36, fontFamily: 'Tiro', color: '#1b1f1c' }}>
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#fbf6ea', border: '10px solid #d9cfb6', borderRadius: 26 }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#1b1b1e', padding: 36, fontFamily: 'Tiro', color: '#f5f5f4' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#000', border: '10px solid #2a2a2d', borderRadius: 26 }}>
           <div style={{ fontSize: 46 }}>{digits ? 'India is using, right now' : 'How much electricity is India using?'}</div>
           {digits ? (
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, margin: '26px 0 22px' }}>
               {[...digits].map((c, i) => c === ',' ? (
                 <div key={i} style={{ display: 'flex', fontSize: 80, fontFamily: 'Mono' }}>,</div>
               ) : (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 106, height: 150, background: '#1d1b22', color: '#f7f1e2', borderRadius: 8, fontFamily: 'Mono', fontSize: 104 }}>{c}</div>
+                <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 106, height: 150, background: '#26262a', color: '#f7f1e2', borderRadius: 8, fontFamily: 'Mono', fontSize: 104 }}>{c}</div>
               ))}
             </div>
           ) : null}
           <div style={{ display: 'flex', fontSize: 40 }}>{digits ? `megawatts of electricity, at ${clock(nation.at)} IST` : 'Watch the meter run live'}</div>
-          <div style={{ display: 'flex', fontSize: 58, color: '#c8361b', marginTop: 34 }}>The Big Meter</div>
+          <div style={{ display: 'flex', fontSize: 58, color: '#ffdf8f', marginTop: 34 }}>The Big Meter</div>
         </div>
       </div>
     ),

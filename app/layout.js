@@ -17,7 +17,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/api/og'] },
 };
 
-export const viewport = { themeColor: '#17211d', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#000000', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (

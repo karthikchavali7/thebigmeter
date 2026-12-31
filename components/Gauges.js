@@ -27,15 +27,15 @@ function Gauge({ source, mw, share }) {
   return (
     <article className={styles.gauge}>
       <svg viewBox="0 0 200 172" aria-hidden="true">
-        <circle cx="100" cy="100" r="96" fill="#111a16" />
-        <circle cx="100" cy="100" r="88" fill="#f3ecdb" />
-        <path d={arc(-SWEEP / 2, SWEEP / 2, 74)} fill="none" stroke="#1b1f1c" strokeWidth="1.5" />
+        <circle cx="100" cy="100" r="96" fill="#38383c" />
+        <circle cx="100" cy="100" r="93" fill="#050506" />
+        <path d={arc(-SWEEP / 2, SWEEP / 2, 74)} fill="none" stroke="#f5f5f4" strokeWidth="1.5" />
         <path d={arc(-SWEEP / 2, Math.max(turn, -SWEEP / 2 + 0.5), 69)} fill="none" stroke={source.color} strokeWidth="9" />
         {Array.from({ length: 26 }, (_, i) => {
           const d = -SWEEP / 2 + (i / 25) * SWEEP;
           const [x1, y1] = at(d, 74);
           const [x2, y2] = at(d, i % 5 ? 79 : 84);
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#1b1f1c" strokeWidth={i % 5 ? 0.9 : 2} />;
+          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f5f5f4" strokeWidth={i % 5 ? 0.9 : 2} />;
         })}
         {Array.from({ length: 6 }, (_, i) => {
           const [x, y] = at(-SWEEP / 2 + (i / 5) * SWEEP, 53);
@@ -43,10 +43,10 @@ function Gauge({ source, mw, share }) {
         })}
         <text x="100" y="134" textAnchor="middle" className={styles.unit}>GW</text>
         <g ref={needle}>
-          <path d="M97.6 116 L99.2 30 L100.8 30 L102.4 116 Z" fill="#c8361b" />
+          <path d="M97.6 116 L99.2 30 L100.8 30 L102.4 116 Z" fill="#ff4a26" />
         </g>
-        <circle cx="100" cy="100" r="8" fill="#1b1f1c" />
-        <circle cx="100" cy="100" r="2.6" fill="#c9a765" />
+        <circle cx="100" cy="100" r="8" fill="#38383c" />
+        <circle cx="100" cy="100" r="2.6" fill="#f5f5f4" />
       </svg>
       <div className={styles.text}>
         <h3><i style={{ background: source.color }} />{source.label}</h3>

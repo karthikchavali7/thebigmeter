@@ -1,7 +1,7 @@
 import { getShortages } from '@/lib/live';
 
-// Checked every ten minutes, but only states whose stored answer is missing or old are read again.
-export const revalidate = 600;
+// Checked every three minutes, but only states whose stored answer is missing or old are read again.
+export const revalidate = 180;
 export const maxDuration = 300;
 
 export async function GET() {

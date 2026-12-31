@@ -16,7 +16,6 @@ function verdict(a, b, na, nb) {
 export default function FaceOff({ states }) {
   const [a, setA] = useState('MH');
   const [b, setB] = useState('DL');
-  const [copied, setCopied] = useState(false);
   const va = states?.[a]?.now ?? null;
   const vb = states?.[b]?.now ?? null;
   const ga = useGlide(va, 900);
@@ -24,18 +23,6 @@ export default function FaceOff({ states }) {
   const ready = va && vb && a !== b;
   const line = ready ? verdict(va, vb, STATE_NAMES[a], STATE_NAMES[b]) : a === b ? 'Pick two different states.' : states ? `No live reading for ${STATE_NAMES[va ? b : a]} at the moment.` : 'Waiting for live readings.';
 
-  async function share() {
-    const url = `${window.location.origin}/`;
-    const text = `${line} That's live electricity use, right now:`;
-    try {
-      if (navigator.share) await navigator.share({ text, url });
-      else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    } catch { /* the share sheet was closed */ }
-  }
   const side = (code, set, g, label) => (
     <div className={styles.side}>
       <select aria-label={label} value={code} onChange={(e) => set(e.target.value)}>
@@ -57,7 +44,6 @@ export default function FaceOff({ states }) {
       </div>
       <div className={styles.end}>
         <p className={`display ${styles.verdict}`} aria-live="polite">{line}</p>
-        {ready ? <button type="button" className="btn light" onClick={share}>{copied ? 'Copied' : 'Share this'}</button> : null}
       </div>
     </div>
   );

@@ -60,7 +60,7 @@ function State({ block, mw, color, dim, lit, delay, onPick, onHover }) {
     const dt = Math.min(delta, 0.05);
     if (!mesh.current) return;
     to.set(color);
-    if (dim) to.lerp(new THREE.Color('#31443e'), 0.62);
+    if (dim) to.lerp(new THREE.Color('#161618'), 0.66);
     if (lit) to.lerp(new THREE.Color('#ffffff'), 0.18);
     mat.current.color.lerp(to, 1 - Math.exp(-dt * 7));
     const goal = heightOf(mw);
@@ -85,9 +85,9 @@ function State({ block, mw, color, dim, lit, delay, onPick, onHover }) {
       onPointerMove={(e) => { e.stopPropagation(); if (e.pointerType === 'mouse') onHover(block.code); }}
       onPointerOut={() => onHover(null)}
     >
-      <meshStandardMaterial ref={mat} color="#53635b" roughness={0.62} metalness={0.05} />
+      <meshStandardMaterial ref={mat} color="#3d3d42" roughness={0.62} metalness={0.05} />
       <lineSegments geometry={block.edge} raycast={() => null}>
-        <lineBasicMaterial color={lit ? '#fff6de' : '#18221e'} transparent opacity={lit ? 1 : 0.65} />
+        <lineBasicMaterial color={lit ? '#ffffff' : '#000000'} transparent opacity={lit ? 1 : 0.65} />
       </lineSegments>
     </mesh>
   );
@@ -146,11 +146,11 @@ export default function Map3D({ states, colorOf, picked, hovered, onPick, onHove
       onPointerMissed={(e) => { if (e.type === 'click') onPick(''); }}
     >
       <ambientLight intensity={0.75} />
-      <hemisphereLight args={['#fff3dc', '#22302b', 0.85]} />
+      <hemisphereLight args={['#ffffff', '#1a1a1e', 0.85]} />
       <directionalLight
         position={[-6.5, 9, -4]}
         intensity={2.5}
-        color="#ffeccb"
+        color="#fff1e0"
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-7}
@@ -162,12 +162,12 @@ export default function Map3D({ states, colorOf, picked, hovered, onPick, onHove
       />
       {/* The painted board the country stands on, with brass corner screws. */}
       <RoundedBox args={[9, 0.26, 10.2]} radius={0.12} smoothness={4} position={[0, -0.13, 0]} receiveShadow castShadow>
-        <meshStandardMaterial color="#38504a" roughness={0.8} />
+        <meshStandardMaterial color="#1b1b1e" roughness={0.55} metalness={0.25} />
       </RoundedBox>
       {[[-4.2, -4.8], [4.2, -4.8], [-4.2, 4.8], [4.2, 4.8]].map(([x, z]) => (
         <mesh key={`${x}${z}`} position={[x, 0.015, z]} castShadow>
           <cylinderGeometry args={[0.1, 0.11, 0.05, 24]} />
-          <meshStandardMaterial color="#c9a765" roughness={0.35} metalness={0.7} />
+          <meshStandardMaterial color="#a9a9ae" roughness={0.35} metalness={0.7} />
         </mesh>
       ))}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.27, 0]} receiveShadow>

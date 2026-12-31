@@ -1,18 +1,18 @@
 /* Painted steel case, glass front, paper dial. */
 .meter {
   margin: 0; padding: 16px 18px 0; position: relative;
-  background: #3d4a4b; border: 2px solid #20282a; border-radius: 26px 26px 10px 10px;
+  background: #1b1b1e; border: 1px solid #3a3a3f; border-radius: 26px 26px 10px 10px;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), 0 10px 0 -3px rgba(31, 27, 61, 0.16);
 }
 .screws { display: flex; justify-content: space-between; padding: 0 8px 10px; }
 .screws i, .terminal i {
-  width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #20282a;
-  background: linear-gradient(42deg, transparent 44%, #20282a 44% 56%, transparent 56%), #b9b39f;
+  width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #000;
+  background: linear-gradient(42deg, transparent 44%, #000 44% 56%, transparent 56%), #8d8d92;
 }
 .glass {
-  --ink2: #55594f; --sindoor: #c8361b; color: #1b1f1c;
-  background: #fbf6ea; border: 2px solid #20282a; border-radius: 14px 14px 4px 4px; padding: 14px 20px 16px;
-  text-align: center; box-shadow: inset 0 0 0 5px #d9cfb6;
+  --sindoor: #c8361b;
+  background: #0a0a0b; border: 2px solid #000; border-radius: 14px 14px 4px 4px; padding: 14px 20px 16px;
+  text-align: center; box-shadow: inset 0 0 0 5px #2a2a2d;
 }
 .glass p { margin: 0; }
 .plate {
@@ -23,7 +23,7 @@
 .drums em { font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; margin-left: 6px; }
 .drum {
   width: clamp(24px, 6.6vw, 42px); height: clamp(36px, 9.4vw, 50px); overflow: hidden; position: relative;
-  background: #1d1b22; color: #f7f1e2; border-radius: 3px; --h: clamp(36px, 9.4vw, 50px);
+  background: #26262a; color: #f7f1e2; border-radius: 3px; --h: clamp(36px, 9.4vw, 50px);
 }
 .drum::after {
   content: ''; position: absolute; inset: 0;
@@ -53,7 +53,7 @@
 .co2 b { font-variant-numeric: tabular-nums; }
 .terminal {
   display: flex; justify-content: space-evenly; padding: 12px 40px; margin: 0 -18px; margin-top: 14px;
-  background: #2b3536; border-top: 2px solid #20282a; border-radius: 0 0 8px 8px;
+  background: #121214; border-top: 2px solid #000; border-radius: 0 0 8px 8px;
 }
 @media (max-width: 520px) {
   .meter { padding: 12px 10px 0; }
