@@ -50,12 +50,26 @@
 .list i { width: 14px; height: 14px; flex: none; border: 1px solid rgba(31, 27, 61, 0.35); }
 .list span { flex: 1; }
 .list b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.plants { border-top: 2px solid var(--ink); margin-top: 8px; padding-top: 12px; }
+.plants h4 { margin: 0 0 8px; font-size: 1rem; }
+.strip { display: flex; gap: 2px; height: 26px; margin-bottom: 8px; }
+.strip i { min-width: 2px; flex-basis: 0; }
+.plants ul { list-style: none; margin: 0; padding: 0; font-size: 0.93rem; }
+.plants li { display: grid; grid-template-columns: 13px 1fr auto 6.6em; gap: 9px; align-items: center; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.plants li i { width: 13px; height: 13px; }
+.plants li b { font-weight: 600; }
+.plants li em { font-style: normal; text-align: right; color: var(--ink2); white-space: nowrap; }
+.plants .sum { border-top: 1px solid var(--ink); margin-top: 4px; padding-top: 6px; }
+.plants p { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink2); }
+.total { display: flex; justify-content: space-between; gap: 12px; margin: 10px 8px 0 4px; font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) {
   .cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .list, .panel + .list { max-height: 360px; }
 }
 @media (max-width: 480px) {
-  .tabs { width: 100%; }
-  .tabs button { flex: 1; padding: 10px 6px; font-size: 0.92rem; }
+  .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .tabs button { padding: 10px 6px; }
+  .tabs button:nth-child(3) { border-left: 0; }
+  .tabs button:nth-child(n + 3) { border-top: 1.5px solid var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { .zoom, .state { transition: none; } }

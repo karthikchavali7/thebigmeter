@@ -7,7 +7,7 @@ import SourceTable from './SourceTable';
 import { useFeed } from './useLive';
 import { clock, fmt } from '@/lib/format';
 import { co2PerSecond, SOURCES } from '@/lib/sources';
-import { STATE_NAMES } from '@/lib/states';
+import { STATE_NAMES } from '@/lib/states.mjs';
 import styles from './Live.module.css';
 
 export default function Live() {
@@ -69,7 +69,7 @@ export default function Live() {
       <section className={`wrap ${styles.section}`}>
         <h2 className="display">What is making it</h2>
         <p className={styles.sub}>
-          Power being generated in India at this moment, and how much CO₂ each source adds to the air for every unit it makes.
+          Live output from every source in the country, and how much CO₂ each one adds to the air for every unit it makes. The total runs a little above what India is using, because plants and power lines use some themselves.
         </p>
         <SourceTable mw={mw} />
       </section>
@@ -77,7 +77,7 @@ export default function Live() {
       <section className={`wrap ${styles.section}`} id="map">
         <h2 className="display">State by state</h2>
         <p className={styles.sub}>
-          Tap a state to zoom in, or choose one from the menu.
+          Tap a state to zoom in and see what it uses and what its power plants run on, or choose one from the menu.
           {regions.data ? ` State readings from ${clock(regions.data.at)} IST.` : ''}
         </p>
         <HeatMap feed={regions.data} failed={regions.failed} shortage={lack.data?.states} />

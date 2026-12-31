@@ -1,11 +1,26 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import map from '@/lib/data/map.json';
-import { STATE_NAMES } from '@/lib/states';
+import { STATE_NAMES } from '@/lib/states.mjs';
+import mix from '@/lib/data/mix.json';
+import { SOURCES } from '@/lib/sources';
 import { clock, fmt } from '@/lib/format';
 import styles from './HeatMap.module.css';
 
 const EMPTY = '#d9d2c2';
+
+const month = (m) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const PERIOD = `${month(mix.from)} to ${month(mix.to)}`;
+const short = (label) => label.replace(' (thermal)', '');
+
+// What each state's power plants generated over the latest 12 published months, largest source first.
+const STATE_MIX = Object.fromEntries(Object.entries(mix.states).map(([code, m]) => {
+  const total = SOURCES.reduce((a, x) => a + m[x.key], 0);
+  const parts = SOURCES.map((x) => ({ ...x, gwh: m[x.key], pct: total ? (m[x.key] / total) * 100 : 0 }));
+  return [code, { total, parts, main: [...parts].sort((a, b) => b.gwh - a.gwh)[0] }];
+}));
+const NATION = SOURCES.reduce((a, x) => a + mix.india[x.key], 0);
+const MAIN = SOURCES.filter((x) => Object.values(STATE_MIX).some((m) => m.main.key === x.key));
 
 const VIEWS = {
   load: {
@@ -16,6 +31,15 @@ const VIEWS = {
     stops: [500, 2000, 5000, 10000, 20000],
     colors: ['#f8e1cf', '#f0bd9c', '#e3926b', '#cf6241', '#a93a24', '#6f1f15'],
     labels: ['under 500 MW', '500 to 2,000', '2,000 to 5,000', '5,000 to 10,000', '10,000 to 20,000', 'over 20,000'],
+  },
+  source: {
+    tab: 'Main source',
+    title: `Biggest source of the power made in each state, ${PERIOD}`,
+    value: (s, code) => STATE_MIX[code]?.main.pct ?? null,
+    show: (v, code) => `${short(STATE_MIX[code].main.label)} ${Math.round(v)}%`,
+    color: (code) => STATE_MIX[code]?.main.color,
+    colors: MAIN.map((x) => x.color),
+    labels: MAIN.map((x) => x.label),
   },
   imports: {
     tab: 'Imports',
@@ -37,6 +61,10 @@ const VIEWS = {
   },
 };
 
+const shade = (view, code, v) => {
+  if (v == null) return EMPTY;
+  return view.color ? view.color(code) : view.colors[step(view, v)];
+};
 const step = (view, v) => {
   let i = 0;
   while (i < view.stops.length && v >= view.stops[i]) i++;
@@ -71,7 +99,7 @@ export default function HeatMap({ feed, failed, shortage }) {
 
   const ranked = useMemo(
     () => Object.keys(STATE_NAMES)
-      .map((code) => ({ code, v: view.value(states[code]) }))
+      .map((code) => ({ code, v: view.value(states[code], code) }))
       .sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity) || STATE_NAMES[a.code].localeCompare(STATE_NAMES[b.code])),
     [states, view],
   );
@@ -86,10 +114,9 @@ export default function HeatMap({ feed, failed, shortage }) {
     transform = `translate(${map.w / 2 - (k * (x0 + x1)) / 2}px, ${map.h / 2 - (k * (y0 + y1)) / 2}px) scale(${k})`;
   }
   const s = states[picked];
-  const fill = (code) => {
-    const v = view.value(states[code]);
-    return v == null ? EMPTY : view.colors[step(view, v)];
-  };
+  const read = (code) => view.value(states[code], code);
+  const fill = (code) => shade(view, code, read(code));
+  const plants = STATE_MIX[picked];
   const place = (e) => {
     const r = e.currentTarget.closest('[data-map]').getBoundingClientRect();
     return { x: Math.min(e.clientX - r.left, r.width - 170), y: e.clientY - r.top };
@@ -135,7 +162,7 @@ export default function HeatMap({ feed, failed, shortage }) {
             </svg>
             {tip ? (
               <div className={styles.tip} style={{ left: tip.x + 14, top: tip.y + 14 }}>
-                <b>{view.value(states[tip.code]) == null ? 'No reading' : view.show(view.value(states[tip.code]))}</b>
+                <b>{read(tip.code) == null ? 'No reading' : view.show(read(tip.code), tip.code)}</b>
                 <span>{tip.name}</span>
               </div>
             ) : null}
@@ -166,19 +193,38 @@ export default function HeatMap({ feed, failed, shortage }) {
                   </dl>
                 </>
               ) : <p>No live reading for this state at the moment.</p>}
+              {plants?.total ? (
+                <div className={styles.plants}>
+                  <h4>What its power plants made</h4>
+                  <div className={styles.strip} aria-hidden="true">
+                    {plants.parts.filter((x) => x.gwh > 0).map((x) => <i key={x.key} style={{ flexGrow: x.gwh, background: x.color }} />)}
+                  </div>
+                  <ul>
+                    {plants.parts.filter((x) => x.gwh > 0).sort((a, b2) => b2.gwh - a.gwh).map((x) => (
+                      <li key={x.key}>
+                        <i style={{ background: x.color }} /><span>{x.label}</span>
+                        <b>{fmt(x.gwh)} GWh</b><em>{x.pct < 0.1 ? 'under 0.1' : x.pct.toFixed(1)}%</em>
+                      </li>
+                    ))}
+                    <li className={styles.sum}><i /><span>Total</span><b>{fmt(plants.total)} GWh</b><em>{((plants.total / NATION) * 100).toFixed(1)}% of India</em></li>
+                  </ul>
+                  <p>{PERIOD}. Source by source, states are only published monthly, not live.</p>
+                </div>
+              ) : null}
             </div>
           ) : null}
           <ol className={styles.list}>
             {ranked.map(({ code, v }) => (
               <li key={code}>
                 <button type="button" aria-pressed={picked === code} onClick={() => pick(code === picked ? '' : code)}>
-                  <i style={{ background: v == null ? EMPTY : view.colors[step(view, v)] }} />
+                  <i style={{ background: shade(view, code, v) }} />
                   <span>{STATE_NAMES[code]}</span>
-                  <b>{v == null ? '–' : view.show(v).replace('No shortage reported', '0%').replace(' short', '')}</b>
+                  <b>{v == null ? '–' : view.show(v, code).replace('No shortage reported', '0%').replace(' short', '')}</b>
                 </button>
               </li>
             ))}
           </ol>
+          {viewKey === 'load' && feed ? <p className={styles.total}><span>{byLoad.length} states and territories together</span><b>{fmt(total)} MW</b></p> : null}
         </div>
       </div>
     </div>

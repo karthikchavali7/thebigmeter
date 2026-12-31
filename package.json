@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
+    "data": "node scripts/build-state-mix.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start"

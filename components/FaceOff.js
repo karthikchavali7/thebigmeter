@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { STATE_NAMES } from '@/lib/states';
+import { STATE_NAMES } from '@/lib/states.mjs';
 import { fmt } from '@/lib/format';
 import { useGlide } from './useLive';
 import styles from './FaceOff.module.css';

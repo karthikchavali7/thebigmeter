@@ -37,6 +37,12 @@ export default function SourceTable({ mw }) {
                 </td>
               </tr>
             ))}
+            <tr className={styles.total}>
+              <th scope="row">All of India, all sources</th>
+              <td className={styles.n}>{total ? `${fmt(total)} MW` : '–'}</td>
+              <td className={styles.n}>{total ? '100%' : '–'}</td>
+              <td />
+            </tr>
           </tbody>
         </table>
       </div>

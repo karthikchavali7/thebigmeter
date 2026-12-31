@@ -18,6 +18,8 @@ export default function About() {
         <dd>From <a href="https://meritindia.in/">MERIT India</a>. We take a new reading about once a minute. Solar and wind arrive as one combined figure.</dd>
         <dt>State load and imports</dt>
         <dd>Also from MERIT India, about every two minutes. A state&apos;s imports are everything it draws from the grid, including its share of central power stations. Ladakh, Lakshadweep, Andaman and Nicobar, and Dadra and Nagar Haveli and Daman and Diu are left blank because we have no reliable reading for them.</dd>
+        <dt>Each state&apos;s generation by source</dt>
+        <dd>This one is not live, because no live version is published. It covers the latest 12 months in <a href="https://ember-energy.org/data/india-electricity-data/">Ember&apos;s India electricity data</a> (CC BY 4.0) and counts plants located in the state, wherever their power goes. The states add up to 99.9% of Ember&apos;s national total.</dd>
         <dt>Power shortage</dt>
         <dd>From <a href="https://vidyutpravah.in/">Vidyut Pravah</a>, which also gives the comparison with this time yesterday and the exchange price. The shortage is yesterday&apos;s figure, reported by the states, not a live one.</dd>
       </dl>
@@ -38,7 +40,7 @@ export default function About() {
       </table>
 
       <h2 className="display">What nobody publishes</h2>
-      <p>There is no open, countrywide feed of electricity use by district or city, or of local power cuts. We would rather leave them out than show a guess.</p>
+      <p>There is no open, countrywide feed of electricity use or generation by district or city, or of local power cuts. We would rather leave them out than show a guess.</p>
 
       <p className={styles.small}>
         State boundaries: <a href="https://github.com/datameet/maps">DataMeet India community</a>, CC BY 4.0, simplified.
