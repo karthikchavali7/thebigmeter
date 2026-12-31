@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Polls a feed while the tab is visible. Keeps the last good reading if a request fails.
-export function useFeed(url, everyMs) {
-  const [data, setData] = useState(null);
+export function useFeed(url, everyMs, initial = null) {
+  const [data, setData] = useState(initial);
   const [failed, setFailed] = useState(false);
   const last = useRef(0);
   useEffect(() => {

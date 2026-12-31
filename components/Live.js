@@ -7,7 +7,7 @@ import Gauges from './Gauges';
 import { useFeed, useGlide } from './useLive';
 import { clock, fmt } from '@/lib/format';
 import { co2PerSecond, SOURCES } from '@/lib/sources';
-import { STATE_NAMES } from '@/lib/states.mjs';
+import { slugOf, STATE_NAMES } from '@/lib/states.mjs';
 import styles from './Live.module.css';
 
 // Counts up from the last reading, so it is plain how fresh the numbers are.
@@ -28,9 +28,9 @@ function Reading({ feed }) {
   );
 }
 
-export default function Live() {
-  const nation = useFeed('/api/live', 60000);
-  const regions = useFeed('/api/states', 120000);
+export default function Live({ nation: firstNation, regions: firstRegions }) {
+  const nation = useFeed('/api/live', 60000, firstNation);
+  const regions = useFeed('/api/states', 120000, firstRegions);
   const lack = useFeed('/api/shortage', 1800000);
   const mw = nation.data?.mw;
   const load = useGlide(mw?.demand ?? null);
@@ -104,6 +104,14 @@ export default function Live() {
           ) : <p>{heard >= 32 ? 'No state reported a shortage yesterday.' : 'No shortage in the states read so far.'}</p>
         ) : <p>The shortage figures are being collected. This can take a few minutes.</p>}
         {lack.data?.at && heard < 32 ? <p className={styles.stampline}>{heard} of 32 states read so far.</p> : null}
+      </section>
+
+      <section className={`wrap ${styles.section}`}>
+        <h2 className="display">Electricity by state</h2>
+        <p className={styles.sub}>Live use and power sources for each state and union territory, on its own page.</p>
+        <ul className={styles.links}>
+          {Object.entries(STATE_NAMES).map(([c, n]) => <li key={c}><a href={`/state/${slugOf(c)}`}>{n}</a></li>)}
+        </ul>
       </section>
     </>
   );

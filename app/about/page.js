@@ -1,7 +1,11 @@
 import { SOURCES } from '@/lib/sources';
 import styles from './about.module.css';
 
-export const metadata = { title: 'Where the numbers come from · The Big Meter' };
+export const metadata = {
+  title: 'Where the numbers come from',
+  description: 'The government sources behind The Big Meter, how often each figure is read, and how harmful each power source is.',
+  alternates: { canonical: '/about' },
+};
 
 export default function About() {
   return (

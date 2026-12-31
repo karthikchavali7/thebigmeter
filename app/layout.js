@@ -6,12 +6,12 @@ const barlow = Barlow_Condensed({ subsets: ['latin'], weight: ['600'], variable:
 const plex = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body', display: 'swap' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['600'], variable: '--font-mono', display: 'swap' });
 
-const title = "The Big Meter: India's electricity, live";
-const description = 'Watch how much electricity India is using right now, what is making it, and how every state compares.';
+const title = 'India electricity demand live, state by state | The Big Meter';
+const description = "India's live electricity demand in megawatts, generation from coal, solar, wind, hydro and nuclear, and power use in every state. Updates by itself.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl()),
-  title,
+  title: { default: title, template: '%s | The Big Meter' },
   description,
   openGraph: { type: 'website', siteName: 'The Big Meter', title, description, images: [{ url: '/api/og', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/api/og'] },

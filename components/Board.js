@@ -1,7 +1,7 @@
 'use client';
 import { Component, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { STATE_NAMES } from '@/lib/states.mjs';
+import { slugOf, STATE_NAMES } from '@/lib/states.mjs';
 import { EMPTY, NATION_GWH, PERIOD, shade, STATE_MIX, VIEWS } from '@/lib/views';
 import { clock, fmt } from '@/lib/format';
 import { useGlide } from './useLive';
@@ -50,6 +50,7 @@ function StatePanel({ code, s, at, rank, count, total }) {
             ))}
             <li className={styles.sum}><i /><span>Total, GWh</span><b>{fmt(plants.total)}</b><em /></li>
           </ul>
+          <p><a href={`/state/${slugOf(code)}`}>More about {STATE_NAMES[code]}</a></p>
           <p>{PERIOD}, {((plants.total / NATION_GWH) * 100).toFixed(1)}% of all India. By source, states are published monthly, not live.</p>
         </div>
       ) : null}
