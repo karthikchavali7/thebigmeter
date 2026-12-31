@@ -1,2 +1,0 @@
-.bar { display: flex; flex-wrap: wrap; gap: 12px 14px; margin: 28px 0 0; }
-.bar :global(.btn) { padding: 10px 16px; font-size: 0.95rem; }

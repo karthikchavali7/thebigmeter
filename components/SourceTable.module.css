@@ -1,0 +1,19 @@
+.strip { display: flex; gap: 2px; height: 60px; margin-bottom: 18px; }
+.strip div { min-width: 2px; transition: flex-grow 1.4s ease; }
+.strip div:last-child { border-radius: 0 4px 4px 0; }
+.table { width: 100%; border-collapse: collapse; }
+.table thead th { text-align: left; font-weight: 600; font-size: 0.88rem; border-bottom: 1.5px solid var(--ink); padding: 6px 14px 6px 0; }
+.table tbody th { text-align: left; font-weight: 600; }
+.table tbody th, .table td { border-bottom: 1px solid var(--rule); padding: 11px 14px 11px 0; vertical-align: top; }
+.table i { display: inline-block; width: 13px; height: 13px; margin-right: 9px; vertical-align: -1px; }
+.table small { display: block; font-weight: 400; color: var(--ink2); font-size: 0.88rem; margin-left: 22px; }
+.table .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.harm { width: 24%; min-width: 96px; }
+.harm span { display: block; white-space: nowrap; }
+.harm b { display: block; height: 7px; margin-top: 5px; background: var(--ink); border-radius: 0 4px 4px 0; }
+@media (max-width: 600px) {
+  .table small { display: none; }
+  .table { font-size: 0.92rem; }
+  .table tbody th, .table td, .table thead th { padding-right: 8px; }
+  .harm { min-width: 74px; }
+}

@@ -1,9 +1,8 @@
 {
-  "name": "wattstrology",
+  "name": "the-big-meter",
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "data": "node scripts/build-data.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start"

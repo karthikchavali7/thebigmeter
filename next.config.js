@@ -4,6 +4,6 @@ module.exports = {
   poweredByHeader: false,
   experimental: {
     // The share image reads its fonts from disk at run time.
-    outputFileTracingIncludes: { '/api/card': ['./assets/fonts/**'] },
+    outputFileTracingIncludes: { '/api/og': ['./assets/fonts/**'] },
   },
 };
