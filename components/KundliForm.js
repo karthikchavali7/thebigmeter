@@ -22,7 +22,7 @@ export default function KundliForm({ states, defaults = {} }) {
   return (
     <form className={styles.form} onSubmit={submit}>
       <div className={styles.head}>
-        <span className="mono">FORM BK-1</span>
+        <span className="mono">FORM WS-1</span>
         <span className="mono">Fill in block letters, or don&apos;t</span>
       </div>
       <label className={styles.row}>
@@ -43,7 +43,7 @@ export default function KundliForm({ states, defaults = {} }) {
         </select>
       </label>
       <button className={`btn ${styles.go}`} disabled={busy}>
-        {busy ? 'Reading the grid…' : 'Cast my Bijli Kundli →'}
+        {busy ? 'Reading the grid…' : 'Read my power chart →'}
       </button>
       <p className={styles.note}>Nothing you type is stored. Your card lives in its own link.</p>
     </form>

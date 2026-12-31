@@ -31,7 +31,7 @@ export function generateMetadata({ params }) {
   const k = load(params);
   if (!k) return {};
   const who = k.name ? `${k.name} is` : "I'm";
-  const title = `${who} a ${k.rashi.name}, ${k.rashi.title} · Bijli Kundli`;
+  const title = `${who} a ${k.rashi.name}, ${k.rashi.title} · Wattstrology`;
   const description = k.birthday
     ? `On ${k.name ? 'their' : 'my'} birthday ${k.state.name} used ${k.birthday.mu} million units of electricity. What's your power sign?`
     : 'What is your power sign?';
@@ -50,12 +50,12 @@ export default function KundliPage({ params }) {
   if (!k) notFound();
   const url = `${siteUrl()}${kundliPath(k)}`;
   const p = k.power;
-  const slug = `bijli-kundli-${k.state.code}-${k.date}`.toLowerCase();
+  const slug = `wattstrology-${k.state.code}-${k.date}`.toLowerCase();
 
   return (
     <main className="wrap">
       <nav className={styles.crumb}>
-        <a href="/">← Cast another kundli</a>
+        <a href="/">← Read another chart</a>
       </nav>
 
       <Card k={k} />
@@ -85,7 +85,7 @@ export default function KundliPage({ params }) {
       ) : null}
 
       <section className={styles.section}>
-        <h2 className="display">Cast one for a friend</h2>
+        <h2 className="display">Read one for a friend</h2>
         <p className={styles.sub}>Find out whose birthday took more power to light up.</p>
         <div className={styles.again}>
           <KundliForm states={STATES} defaults={{ state: k.state.code }} />

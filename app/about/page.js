@@ -2,14 +2,14 @@ import { DATA_RANGE, MIX_PERIOD, prettyDate } from '@/lib/kundli';
 import { SOURCE_INFO } from '@/lib/sources';
 import styles from './about.module.css';
 
-export const metadata = { title: 'How it works · Bijli Kundli' };
+export const metadata = { title: 'How it works · Wattstrology' };
 
 export default function About() {
   return (
     <main className={`wrap ${styles.page}`}>
-      <h1 className="display">How your kundli is cast</h1>
+      <h1 className="display">How your power chart is read</h1>
       <p className={styles.lede}>
-        The Bijli Rashi is a joke with a real fact inside it. Everything else on the card is measured data from public
+        The Power Sign is a joke with a real fact inside it. Everything else on the card is measured data from public
         sources, worked out the same way for everyone.
       </p>
 
@@ -81,7 +81,7 @@ export default function About() {
         <li>Life-cycle emissions: IPCC AR5 Working Group III, Annex III (2014).</li>
       </ul>
       <p className={styles.small}>
-        Bijli Kundli is an independent project. It is not made by or connected to Grid-India, Ember, the World Bank or any
+        Wattstrology is an independent project. It is not made by or connected to Grid-India, Ember, the World Bank or any
         government body. Nothing you type is stored on a server; a card exists only as its link.
       </p>
     </main>

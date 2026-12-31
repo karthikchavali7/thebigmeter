@@ -8,9 +8,9 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '600'], variabl
 
 export const metadata = {
   metadataBase: new URL(siteUrl()),
-  title: 'Bijli Kundli · Your electricity horoscope',
-  description: 'Enter your birthday and state. Get your Bijli Rashi and the real story of the power that has lit up your life.',
-  openGraph: { type: 'website', siteName: 'Bijli Kundli', images: ['/api/card'] },
+  title: 'Wattstrology · Your electricity horoscope',
+  description: 'Enter your birthday and state. Get your Power Sign and the real story of the power that has lit up your life.',
+  openGraph: { type: 'website', siteName: 'Wattstrology', images: ['/api/card'] },
   twitter: { card: 'summary_large_image' },
 };
 
@@ -22,7 +22,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <footer className="footer">
-          <a href="/">Bijli Kundli</a>
+          <a href="/">Wattstrology</a>
           <span aria-hidden="true">✦</span>
           <a href="/about">How it works and where the numbers come from</a>
         </footer>

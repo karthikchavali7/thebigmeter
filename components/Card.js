@@ -5,19 +5,19 @@ import styles from './Card.module.css';
 
 export default function Card({ k }) {
   const facts = cardFacts(k);
-  const serial = `BK/${k.state.code}/${k.date.slice(0, 7).replace('-', '/')}`;
+  const serial = `WS/${k.state.code}/${k.date.slice(0, 7).replace('-', '/')}`;
   return (
-    <article className={styles.card} aria-label="Your Bijli Kundli">
+    <article className={styles.card} aria-label="Your power chart">
       <header className={styles.top}>
         <span className="mono">{serial}</span>
-        <span className="display">बिजली कुंडली</span>
+        <span className="display">Wattstrology</span>
         <span className="mono">{k.state.name.toUpperCase()}</span>
       </header>
 
       <div className={styles.body}>
         <div className={styles.left}>
           <p className={styles.for}>
-            {k.name ? <>Cast for <b>{k.name}</b></> : 'Cast for you'}, born {prettyDate(k.date)}
+            {k.name ? <>Read for <b>{k.name}</b></> : 'Read for you'}, born {prettyDate(k.date)}
           </p>
           <div className={styles.chart}>
             <KundliChart size={240} month={Number(k.date.slice(5, 7))} />
@@ -44,7 +44,7 @@ export default function Card({ k }) {
 
       <footer className={styles.bottom}>
         <span className="stamp">Real grid data</span>
-        <span className={styles.src}>Grid-India via Zenodo · Ember · World Bank. The Rashi is for fun.</span>
+        <span className={styles.src}>Grid-India via Zenodo · Ember · World Bank. The sign is for fun.</span>
       </footer>
     </article>
   );

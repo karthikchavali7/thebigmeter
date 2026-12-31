@@ -58,7 +58,7 @@ function Wide({ k }) {
   return (
     <Frame>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 26px', borderBottom: `3px solid ${C.ink}`, fontSize: 18, letterSpacing: 2 }}>
-        <span>BIJLI KUNDLI</span>
+        <span>WATTSTROLOGY</span>
         <span>{k.state.name.toUpperCase()}</span>
       </div>
       <div style={{ flex: 1, display: 'flex' }}>
@@ -92,7 +92,7 @@ function Story({ k }) {
   return (
     <Frame pad={48}>
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '18px 34px', borderBottom: `3px solid ${C.ink}`, fontSize: 26, letterSpacing: 3 }}>
-        <span>BIJLI KUNDLI</span>
+        <span>WATTSTROLOGY</span>
         <span>{k.state.code}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 40px 26px', borderBottom: `2px dashed ${C.rule}` }}>
@@ -115,7 +115,7 @@ function Story({ k }) {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '22px 34px', borderTop: `3px solid ${C.ink}`, fontSize: 26 }}>
         <Stamp size={24} />
-        <span>Cast yours · Bijli Kundli</span>
+        <span>Read yours · Wattstrology</span>
       </div>
     </Frame>
   );
@@ -128,7 +128,7 @@ function Intro() {
         <KundliChart size={330} month={6} />
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
           <Stamp />
-          <div style={{ fontFamily: 'Tiro', fontSize: 92, color: C.sindoor, marginTop: 26, lineHeight: 1 }}>Bijli Kundli</div>
+          <div style={{ fontFamily: 'Tiro', fontSize: 92, color: C.sindoor, marginTop: 26, lineHeight: 1 }}>Wattstrology</div>
           <div style={{ fontFamily: 'Tiro', fontStyle: 'italic', fontSize: 36, marginTop: 10 }}>Your electricity horoscope</div>
           <div style={{ display: 'flex', fontSize: 24, color: C.ink2, marginTop: 24, lineHeight: 1.4 }}>
             Your birthday, your state, and the real story of the power that lit up your life.

@@ -1,6 +1,6 @@
-# Bijli Kundli · your electricity horoscope
+# Wattstrology · your electricity horoscope
 
-Enter a birth date and a home state; get a Bijli Rashi (a playful power sign for your birth month) and a card of
+Enter a birth date and a home state; get a Power Sign (a playful power sign for your birth month) and a card of
 real numbers: India's electricity use per person the year you were born, what your state's grid used on your
 birthday, how your state makes its power (coal, gas, solar, wind, hydro, nuclear, bioenergy) and how harmful each
 source is, and where your state ranks. Every card has its own link, a link-preview image and a phone-story image.
