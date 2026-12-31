@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { fmt } from '@/lib/format';
-import { useGlide } from './useLive';
 import styles from './Meter.module.css';
 
 const DRUMS = 9;
@@ -10,7 +9,6 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 // An old electromechanical house meter, wired to the whole country. The drums count the units (kWh) used
 // since the page was opened: live load x time. Drums that turn too fast to read are blurred, as on a real one.
 export default function Meter({ mw, co2 }) {
-  const load = useGlide(mw);
   const drums = useRef([]);
   const disc = useRef(null);
   const tonnes = useRef(null);
@@ -67,10 +65,6 @@ export default function Meter({ mw, co2 }) {
       <div className={styles.screws} aria-hidden="true"><i /><i /></div>
       <div className={styles.glass}>
         <p className={styles.plate}><span>SINGLE NATION, ONE GRID</span><span>50 Hz</span></p>
-        <p className={styles.caption}>India is using, right now</p>
-        <p className={styles.load}>
-          <strong>{load == null ? '· · ·' : fmt(Math.round(load))}</strong> <span>megawatts</span>
-        </p>
         <div className={styles.drums} aria-hidden="true">
           {Array.from({ length: DRUMS }, (_, i) => (
             <div key={i} className={`${styles.drum} ${i >= DRUMS - 4 ? styles.red : ''}`}>

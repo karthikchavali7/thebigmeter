@@ -1,14 +1,32 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Meter from './Meter';
 import FaceOff from './FaceOff';
-import HeatMap from './HeatMap';
-import SourceTable from './SourceTable';
-import { useFeed } from './useLive';
+import Board from './Board';
+import Gauges from './Gauges';
+import { useFeed, useGlide } from './useLive';
 import { clock, fmt } from '@/lib/format';
 import { co2PerSecond, SOURCES } from '@/lib/sources';
 import { STATE_NAMES } from '@/lib/states.mjs';
 import styles from './Live.module.css';
+
+// Counts up from the last reading, so it is plain how fresh the numbers are.
+function Reading({ feed }) {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  if (!feed.data || !now) return <p className={styles.reading}>Connecting to the national feed…</p>;
+  const age = Math.max(0, Math.round((now - Date.parse(feed.data.at)) / 1000));
+  return (
+    <p className={styles.reading}>
+      <i data-old={age > 300 ? '1' : '0'} />
+      {age < 120 ? `Read ${age} seconds ago` : `Last reading ${clock(feed.data.at)} IST`}{feed.failed ? ', source not answering' : ', updates by itself'}
+    </p>
+  );
+}
 
 export default function Live() {
   const nation = useFeed('/api/live', 60000);
@@ -16,6 +34,7 @@ export default function Live() {
   const lack = useFeed('/api/shortage', 1800000);
   const [copied, setCopied] = useState(false);
   const mw = nation.data?.mw;
+  const load = useGlide(mw?.demand ?? null);
   const day = nation.data?.day;
   const diff = day ? day.nowGw - day.yesterdayGw : 0;
   const made = mw ? SOURCES.reduce((a, s) => a + Math.max(0, mw[s.key] || 0), 0) : 0;
@@ -39,48 +58,39 @@ export default function Live() {
 
   return (
     <>
-      <section className={`wrap ${styles.hero}`}>
-        <div className={styles.copy}>
-          <h1 className="display">One meter for all of India</h1>
-          <p className={styles.lede}>
-            Every fan, factory, metro train and phone charger on the national grid, added up and running live in front of you.
-          </p>
-          <ul className={styles.facts}>
-            {day ? (
-              <li>{diff === 0 ? 'The load is the same as at this time yesterday.' : `That is ${fmt(Math.abs(diff))} GW ${diff > 0 ? 'more' : 'less'} than at this time yesterday.`}</li>
-            ) : null}
-            {coal != null ? <li>Coal is making {coal}% of it. Solar and wind are making {clean}%.</li> : null}
-            {mw ? <li>It could run {fmt(Math.round((mw.demand * 1e6) / 75 / 1e7))} crore ceiling fans at once.</li> : null}
-            {day?.price ? <li>Power is trading at ₹{day.price.toFixed(2)} a unit on the exchange.</li> : null}
-          </ul>
-          <div className={styles.actions}>
-            <button type="button" className="btn" onClick={share}>{copied ? 'Link copied' : 'Share the live meter'}</button>
-            <a href="#map">See your state</a>
-          </div>
-          <p className={styles.stampline}>
-            {nation.data
-              ? `Last reading ${clock(nation.data.at)} IST. ${nation.failed ? 'The source is not answering, so this is the latest one we have.' : 'Updates by itself.'}`
-              : nation.failed ? 'The government feed is not answering. We keep trying.' : 'Reading the meter…'}
-          </p>
-        </div>
-        <Meter mw={mw?.demand ?? null} co2={mw ? co2PerSecond(mw) : 0} />
-      </section>
+      <Board feed={regions.data} failed={regions.failed} shortage={lack.data?.at ? lack.data.states : null}>
+        <h1 className={styles.now}>
+          <span>India is using, right now</span>
+          <strong>{load == null ? '· · ·' : fmt(Math.round(load))}</strong>
+          <em>megawatts</em>
+        </h1>
+        <ul className={styles.facts}>
+          {day ? <li>{diff === 0 ? 'Same as at this time yesterday' : `${fmt(Math.abs(diff))} GW ${diff > 0 ? 'more' : 'less'} than at this time yesterday`}</li> : null}
+          {coal != null ? <li>Coal is making {coal}%, solar and wind {clean}%</li> : null}
+          {mw ? <li>Enough for {fmt(Math.round((mw.demand * 1e6) / 75 / 1e7))} crore ceiling fans</li> : null}
+          {day?.price ? <li>₹{day.price.toFixed(2)} a unit on the power exchange</li> : null}
+        </ul>
+        <button type="button" className="btn" onClick={share}>{copied ? 'Link copied' : 'Share it live'}</button>
+        <Reading feed={nation} />
+      </Board>
 
       <section className={`wrap ${styles.section}`}>
         <h2 className="display">What is making it</h2>
         <p className={styles.sub}>
-          Live output from every source in the country, and how much CO₂ each one adds to the air for every unit it makes. The total runs a little above what India is using, because plants and power lines use some themselves.
+          Live output from every source in the country, and how much CO₂ each one adds to the air for every unit it makes.
+          Each dial has its own scale. The total runs a little above what India is using, because plants and power lines use some themselves.
         </p>
-        <SourceTable mw={mw} />
+        <Gauges mw={mw} />
       </section>
 
-      <section className={`wrap ${styles.section}`} id="map">
-        <h2 className="display">State by state</h2>
-        <p className={styles.sub}>
-          Tap a state to zoom in and see what it uses and what its power plants run on, or choose one from the menu.
-          {regions.data ? ` State readings from ${clock(regions.data.at)} IST.` : ''}
-        </p>
-        <HeatMap feed={regions.data} failed={regions.failed} shortage={lack.data?.states} />
+      <section className={`wrap ${styles.section} ${styles.pair}`}>
+        <div>
+          <h2 className="display">Since you got here</h2>
+          <p className={styles.sub}>
+            Every fan, factory, metro train and phone charger on the national grid, running through one house meter.
+          </p>
+        </div>
+        <Meter mw={mw?.demand ?? null} co2={mw ? co2PerSecond(mw) : 0} />
       </section>
 
       <section className={`wrap ${styles.section}`}>
@@ -95,7 +105,7 @@ export default function Live() {
           Electricity that states needed but could not get, as they reported it. It does not count local faults or a
           transformer blowing on your street: nobody publishes those for the whole country.
         </p>
-        {lack.data ? (
+        {lack.data?.at ? (
           short.length ? (
             <ul className={styles.short}>
               {short.map(([c, s]) => (
@@ -108,7 +118,7 @@ export default function Live() {
             </ul>
           ) : <p>{heard >= 32 ? 'No state reported a shortage yesterday.' : 'No shortage in the states read so far.'}</p>
         ) : <p>The shortage figures are being collected. This can take a few minutes.</p>}
-        {lack.data && heard < 32 ? <p className={styles.stampline}>{heard} of 32 states read so far.</p> : null}
+        {lack.data?.at && heard < 32 ? <p className={styles.stampline}>{heard} of 32 states read so far.</p> : null}
       </section>
     </>
   );

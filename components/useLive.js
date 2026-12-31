@@ -23,7 +23,7 @@ export function useFeed(url, everyMs) {
           setFailed(false);
         } else setFailed(true);
         // An old reading means a refresh has just been started for us: come back for it soon.
-        if (!d.at || Date.now() - Date.parse(d.at) > everyMs * 0.9) next = d.at ? 7000 : 20000;
+        if (!d.at || Date.now() - Date.parse(d.at) > everyMs * 0.9) next = d.at ? 7000 : 5000;
       } catch {
         if (alive) setFailed(true);
       }

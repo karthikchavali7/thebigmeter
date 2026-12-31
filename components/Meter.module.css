@@ -10,6 +10,7 @@
   background: linear-gradient(42deg, transparent 44%, #20282a 44% 56%, transparent 56%), #b9b39f;
 }
 .glass {
+  --ink2: #55594f; --sindoor: #c8361b; color: #1b1f1c;
   background: #fbf6ea; border: 2px solid #20282a; border-radius: 14px 14px 4px 4px; padding: 14px 20px 16px;
   text-align: center; box-shadow: inset 0 0 0 5px #d9cfb6;
 }
@@ -18,17 +19,10 @@
   display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.68rem;
   letter-spacing: 0.08em; color: var(--ink2); padding: 2px 4px 14px;
 }
-.caption { font-size: 1.05rem; }
-.load { line-height: 1.05; }
-.load strong {
-  display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(3.4rem, 9.5vw, 5.6rem);
-  font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.02em; color: var(--sindoor);
-}
-.load span { font-size: 1.05rem; }
 .drums { display: flex; justify-content: center; align-items: flex-end; gap: 3px; margin: 20px 0 6px; }
 .drums em { font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; margin-left: 6px; }
 .drum {
-  width: clamp(24px, 6.6vw, 36px); height: clamp(36px, 9.4vw, 50px); overflow: hidden; position: relative;
+  width: clamp(24px, 6.6vw, 42px); height: clamp(36px, 9.4vw, 50px); overflow: hidden; position: relative;
   background: #1d1b22; color: #f7f1e2; border-radius: 3px; --h: clamp(36px, 9.4vw, 50px);
 }
 .drum::after {

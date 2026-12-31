@@ -15,7 +15,7 @@ export async function GET() {
   const digits = nation ? fmt(nation.mw.demand) : null;
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#3d4a4b', padding: 36, fontFamily: 'Tiro', color: '#1f1b3d' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#2b3b35', padding: 36, fontFamily: 'Tiro', color: '#1b1f1c' }}>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#fbf6ea', border: '10px solid #d9cfb6', borderRadius: 26 }}>
           <div style={{ fontSize: 46 }}>{digits ? 'India is using, right now' : 'How much electricity is India using?'}</div>
           {digits ? (
