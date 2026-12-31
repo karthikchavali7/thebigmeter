@@ -1,0 +1,11 @@
+.page { max-width: 760px; padding-top: 48px; }
+.page h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); color: var(--sindoor); margin: 0 0 12px; }
+.page h2 { font-size: 1.7rem; margin: 42px 0 10px; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+.lede { font-size: 1.12rem; }
+.list dt { font-weight: 600; margin-top: 16px; }
+.list dd { margin: 4px 0 0; color: var(--ink2); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.table th { text-align: left; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1.5px solid var(--ink); padding: 6px 8px 6px 0; }
+.table td { border-bottom: 1px dashed var(--rule); padding: 8px 8px 8px 0; vertical-align: top; }
+.sources li { margin-bottom: 8px; }
+.small { font-size: 0.85rem; color: var(--ink2); margin-top: 28px; }

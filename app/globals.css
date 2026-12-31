@@ -1,0 +1,64 @@
+/* Printed paper: an old panchang crossed with a paper electricity bill. */
+:root {
+  --paper: #f3ead7;
+  --paper2: #ebdfc6;
+  --ink: #1f1b3d;        /* indigo ink */
+  --ink2: #4a4566;
+  --sindoor: #c8361b;    /* vermilion */
+  --haldi: #e3a21a;      /* turmeric */
+  --stamp: #2f6b4a;      /* green stamp ink */
+  --rule: rgba(31, 27, 61, 0.28);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100vh;
+  background-color: var(--paper);
+  /* Paper grain: fine noise and faint fibres, no gradients-for-show. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: var(--sindoor); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+::selection { background: var(--haldi); color: var(--ink); }
+
+.wrap { width: min(1080px, 100% - 36px); margin: 0 auto; }
+.display { font-family: var(--font-display), serif; font-weight: 400; }
+.mono { font-family: var(--font-mono), ui-monospace, monospace; }
+
+/* A plain, inked button. The shadow is offset like a misregistered print, not a glow. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; cursor: pointer; text-decoration: none;
+  font-family: var(--font-body); font-weight: 600; font-size: 1rem;
+  background: var(--ink); color: var(--paper);
+  border: 2px solid var(--ink); border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--sindoor);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sindoor); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--sindoor); }
+.btn:focus-visible { outline: 3px dashed var(--sindoor); outline-offset: 4px; }
+.btn.light { background: transparent; color: var(--ink); box-shadow: 4px 4px 0 var(--haldi); }
+.btn.whatsapp { background: #1f7a45; border-color: #1f7a45; color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+
+/* Rubber stamp. */
+.stamp {
+  display: inline-block; padding: 4px 12px;
+  border: 2.5px solid currentColor; border-radius: 6px;
+  color: var(--sindoor); font-family: var(--font-mono); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem;
+  transform: rotate(-4deg); opacity: 0.85;
+}
+
+.footer {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  padding: 56px 16px 36px; color: var(--ink2); font-size: 0.9rem;
+  border-top: 1px dashed var(--rule); margin-top: 64px;
+}
+.footer a { color: var(--ink2); }
